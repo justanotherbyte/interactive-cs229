@@ -1,0 +1,53 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+np.set_printoptions(precision=15)
+
+
+class LogisticRegression:
+    def __init__(self, X: np.ndarray, y: np.ndarray):
+        self.X = X
+        self.y = y
+
+        self._state = {}
+
+    def _hypothesis(self, x: np.ndarray, theta: np.ndarray):
+        return 1 / (1 + np.exp(-np.dot(x, theta)))
+
+    def fit(self):
+        X, y = self.X, self.y
+        learning_rate = 0.001
+
+        n_examples, n_features = self.X.shape
+        theta = np.random.rand(n_features+1)
+        converged = False
+
+        # augment X to include 1 multiplier for bias term
+        ones = np.ones((n_examples, 1))
+        X = np.hstack((X, ones))
+
+        h = self._hypothesis
+        while not converged:
+            print(theta)
+            summation = sum((y_i - h(x_i, theta))*x_i for x_i, y_i in zip(X, y))
+
+            new_theta = theta + (learning_rate * summation)
+            converged = np.array_equal(new_theta, theta)
+            theta = new_theta
+
+        self._state["params"] = theta
+
+    def predict(self, X: np.ndarray):
+        theta = self._state["params"]
+        aX = np.array([*X, 1])
+        result = self._hypothesis(aX, theta)
+        return result
+    
+df = pd.read_csv("datasets/diabetes.csv")
+# df = df.sample(frac=1)
+X, y = df[["glucose", "insulin", "bmi"]] / 100, df["diabetes"]
+# X_train, y_train, X_test, y_test = X[:25], y[:25], X[5:], y[5:]
+
+model = LogisticRegression(X.to_numpy(), y.to_numpy())
+model.fit()
