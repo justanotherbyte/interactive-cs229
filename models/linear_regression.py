@@ -45,15 +45,13 @@ class LinearRegression:
 df = pd.read_csv("datasets/Salary_dataset.csv")
 df = df.sample(frac=1)
 X, y = df[["YearsExperience"]], df["Salary"]
-# X_train, y_train, X_test, y_test = X[:25], y[:25], X[5:], y[5:]
+X_train, y_train, X_test, y_test = X[:25], y[:25], X[5:], y[5:]
 
-model = LinearRegression(X.to_numpy(), y.to_numpy())
+model = LinearRegression(X_train.to_numpy(), y_train.to_numpy())
 model.fit()
 
 plt.scatter(X, y)
-plt.plot(X, [model.predict(x) for x in X.to_numpy()], color="red")
+plt.plot(X_test, [model.predict(x) for x in X_test.to_numpy()], color="red")
 plt.title("Salary Expectations")
 plt.xlabel("Years of Experience")
 plt.ylabel("Salary")
-
-print(model.predict(np.array([5.0])))

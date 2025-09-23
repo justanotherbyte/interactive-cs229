@@ -19,8 +19,10 @@ This will open it locally in your browser.
 
 ### Supervised Learning
 
-| Model                       | Task                  | Notebook                                                                                                                  |
-|-----------------------------|-----------------------|---------------------------------------------------------------------------------------------------------------------------|
-| Linear Regression           | Regression            | [![Open in molab](https://molab.marimo.io/molab-shield.png)](https://molab.marimo.io/notebooks/nb_X5rjNfhxnYr2EQjGmkyHgc) |
-| Logistic Regression         | Binary Classification | [![Open in molab](https://molab.marimo.io/molab-shield.png)](https://molab.marimo.io/notebooks/nb_JzretNud77xNaJkje6biDS) |
-| Locally Weighted Regression | Regression            | [![Open in molab](https://molab.marimo.io/molab-shield.png)](https://molab.marimo.io/notebooks/nb_PZekgVzJMEojSbBsSSKJ8i) |
+| Model                       | Task                       | Notebook                                                                                                      |
+|-----------------------------|----------------------------|---------------------------------------------------------------------------------------------------------------|
+| Linear Regression           | Regression                 | [Open in Google Colab](https://colab.research.google.com/drive/1wY8SJHIF5Fctl9cdFzvVnXRgu_aDbDtf?usp=sharing) |
+| Logistic Regression         | Binary Classification      | [Open in Google Colab](https://colab.research.google.com/drive/1bg2tiVSsmC9CFJGDZ9U98Eteq-qY_HhB?usp=sharing) |
+| Locally Weighted Regression | Regression                 | [Open in Google Colab](https://colab.research.google.com/drive/18kA6eUVnjfGQxv7im5oCQ3AvLwZcAJH2?usp=sharing) |
+| Softmax Regression          | Multi-class Classification | [Open in Google Colab](https://colab.research.google.com/drive/1PY_4Zr3HiQYFJT3qNj3n8rYlOaXCAG17?usp=sharing) |
+
